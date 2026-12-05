@@ -38,8 +38,19 @@
             class="text-slate-300 hover:text-cyan-400 transition-colors"
             >Contato</a
           >
+          <a
+            href="/creator-studio"
+            class="text-slate-300 hover:text-cyan-400 transition-colors"
+            >Creator Studio</a
+          >
         </div>
-        <button class="md:hidden text-slate-300 hover:text-cyan-400">
+        <button
+          type="button"
+          class="md:hidden text-slate-300 hover:text-cyan-400"
+          :aria-expanded="menuOpen"
+          aria-label="Abrir menu"
+          @click="menuOpen = !menuOpen"
+        >
           <svg
             class="w-6 h-6"
             fill="none"
@@ -55,8 +66,57 @@
           </svg>
         </button>
       </div>
+      <div
+        v-if="menuOpen"
+        class="md:hidden pb-4 pt-2 border-t border-slate-700/70 flex flex-col space-y-3"
+      >
+        <a
+          href="#about"
+          class="text-slate-300 hover:text-cyan-400 transition-colors"
+          @click="menuOpen = false"
+          >Sobre</a
+        >
+        <a
+          href="#skills"
+          class="text-slate-300 hover:text-cyan-400 transition-colors"
+          @click="menuOpen = false"
+          >Habilidades</a
+        >
+        <a
+          href="#experience"
+          class="text-slate-300 hover:text-cyan-400 transition-colors"
+          @click="menuOpen = false"
+          >Experiência</a
+        >
+        <a
+          href="#projects"
+          class="text-slate-300 hover:text-cyan-400 transition-colors"
+          @click="menuOpen = false"
+          >Projetos</a
+        >
+        <a
+          href="#contact"
+          class="text-slate-300 hover:text-cyan-400 transition-colors"
+          @click="menuOpen = false"
+          >Contato</a
+        >
+        <a
+          href="/creator-studio"
+          class="text-cyan-400 hover:text-cyan-300 transition-colors font-medium"
+          >Creator Studio</a
+        >
+        <a
+          href="/creator-studio/privacidade"
+          class="text-slate-400 hover:text-cyan-400 transition-colors text-sm"
+          >Creator Studio · Privacidade</a
+        >
+      </div>
     </div>
   </nav>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { ref } from "vue";
+
+const menuOpen = ref(false);
+</script>

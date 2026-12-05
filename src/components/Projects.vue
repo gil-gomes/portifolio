@@ -30,17 +30,18 @@
           <div class="flex gap-4">
             <a
               :href="project.liveUrl || '#'"
-              target="_blank"
-              rel="noopener noreferrer"
+              :target="project.isInternal ? undefined : '_blank'"
+              :rel="project.isInternal ? undefined : 'noopener noreferrer'"
               class="text-cyan-400 hover:text-cyan-300 transition-colors font-semibold"
-              >Ver Projeto →</a
+              >{{ project.liveLabel || "Ver Projeto →" }}</a
             >
             <a
-              :href="project.githubUrl || '#'"
-              target="_blank"
-              rel="noopener noreferrer"
+              v-if="project.secondaryUrl"
+              :href="project.secondaryUrl"
+              :target="project.isInternal ? undefined : '_blank'"
+              :rel="project.isInternal ? undefined : 'noopener noreferrer'"
               class="text-slate-400 hover:text-slate-300 transition-colors"
-              >GitHub
+              >{{ project.secondaryLabel || "GitHub" }}
             </a>
           </div>
         </div>
@@ -57,7 +58,10 @@ type Project = {
   icon: string;
   technologies: string[];
   liveUrl?: string;
-  githubUrl?: string;
+  liveLabel?: string;
+  secondaryUrl?: string;
+  secondaryLabel?: string;
+  isInternal?: boolean;
 };
 
 const projects: Project[] = [
@@ -75,7 +79,8 @@ const projects: Project[] = [
       "Netlify",
     ],
     liveUrl: "https://conversionmoney.netlify.app/",
-    githubUrl: "https://github.com/gil-gomes/conversor-de-moedas",
+    secondaryUrl: "https://github.com/gil-gomes/conversor-de-moedas",
+    secondaryLabel: "GitHub",
   },
   {
     id: 2,
@@ -85,7 +90,26 @@ const projects: Project[] = [
     icon: "💍",
     technologies: ["Vue.js", "Tailwind CSS", "Firebase (Firestore)", "Netlify"],
     liveUrl: "https://emilly-gil-anderson.netlify.app/#/",
-    githubUrl: "https://github.com/gil-gomes/site-casamento",
+    secondaryUrl: "https://github.com/gil-gomes/site-casamento",
+    secondaryLabel: "GitHub",
+  },
+  {
+    id: 3,
+    name: "Creator Studio",
+    description:
+      "Suíte pessoal de criação de conteúdo executada localmente no computador do autor. Gera vídeos com motion graphics, cortes, carrosséis, e-books e narração, lê métricas do canal e publica vídeos aprovados no YouTube via OAuth do Google.",
+    icon: "🎬",
+    technologies: [
+      "Execução Local",
+      "Google OAuth",
+      "YouTube Data API",
+      "YouTube Analytics API",
+    ],
+    liveUrl: "/creator-studio",
+    liveLabel: "Ver Creator Studio →",
+    secondaryUrl: "/creator-studio/privacidade",
+    secondaryLabel: "Política de Privacidade",
+    isInternal: true,
   },
 ];
 </script>
