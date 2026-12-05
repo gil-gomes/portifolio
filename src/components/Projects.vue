@@ -1,115 +1,110 @@
 <template>
-  <section id="projects" class="py-16 md:py-24">
-    <h2 class="text-4xl md:text-5xl font-bold text-white mb-12 text-center">
-      Projetos Destacados
-    </h2>
+  <section id="projects" class="py-14 md:py-20">
+    <h2 class="text-4xl font-bold tracking-tight md:text-5xl">Trabalhos selecionados</h2>
 
-    <div class="grid md:grid-cols-2 gap-8">
-      <div
-        v-for="project in projects"
-        :key="project.id"
-        class="group bg-slate-800/50 border border-slate-700 rounded-lg overflow-hidden hover:border-cyan-400/50 transition-all"
-      >
-        <div
-          class="h-48 bg-linear-to-br from-cyan-400/20 to-blue-500/20 flex items-center justify-center"
+    <article
+      v-for="caso in casos"
+      :key="caso.nome"
+      class="mt-14 grid gap-6 border-t border-tinta pt-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] md:gap-12"
+    >
+      <div>
+        <h3 class="text-2xl font-bold tracking-tight md:text-3xl">{{ caso.nome }}</h3>
+        <p class="mt-2 text-grafite">{{ caso.contexto }}</p>
+        <a
+          v-if="caso.link"
+          :href="caso.link.url"
+          class="mt-4 inline-block font-semibold text-mandacaru underline decoration-2 underline-offset-4 hover:text-mandacaru-escuro"
+          >{{ caso.link.label }}</a
         >
-          <span class="text-6xl">{{ project.icon }}</span>
-        </div>
-        <div class="p-8">
-          <h3 class="text-2xl font-bold text-white mb-2">{{ project.name }}</h3>
-          <p class="text-slate-300 mb-4">{{ project.description }}</p>
-          <div class="flex flex-wrap gap-2 mb-6">
-            <span
-              v-for="tech in project.technologies"
-              :key="tech"
-              class="px-3 py-1 bg-cyan-400/10 text-cyan-400 rounded-full text-sm"
-            >
-              {{ tech }}
-            </span>
-          </div>
-          <div class="flex gap-4">
-            <a
-              :href="project.liveUrl || '#'"
-              :target="project.isInternal ? undefined : '_blank'"
-              :rel="project.isInternal ? undefined : 'noopener noreferrer'"
-              class="text-cyan-400 hover:text-cyan-300 transition-colors font-semibold"
-              >{{ project.liveLabel || "Ver Projeto →" }}</a
-            >
-            <a
-              v-if="project.secondaryUrl"
-              :href="project.secondaryUrl"
-              :target="project.isInternal ? undefined : '_blank'"
-              :rel="project.isInternal ? undefined : 'noopener noreferrer'"
-              class="text-slate-400 hover:text-slate-300 transition-colors"
-              >{{ project.secondaryLabel || "GitHub" }}
-            </a>
-          </div>
-        </div>
       </div>
+
+      <div class="max-w-prose space-y-4 text-lg leading-relaxed">
+        <p>{{ caso.problema }}</p>
+        <p class="text-grafite">{{ caso.solucao }}</p>
+        <p v-if="caso.resultado" class="font-semibold">{{ caso.resultado }}</p>
+        <p class="pt-2 text-base text-grafite">
+          <span class="font-semibold text-tinta">Stack:</span> {{ caso.stack.join(", ") }}
+        </p>
+      </div>
+    </article>
+
+    <div class="mt-20 border-t border-linha pt-8">
+      <h3 class="text-xl font-bold">Outros projetos</h3>
+      <ul class="mt-4 divide-y divide-linha">
+        <li
+          v-for="p in outros"
+          :key="p.nome"
+          class="flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+        >
+          <div>
+            <span class="font-semibold">{{ p.nome }}</span>
+            {{ " " }}<span class="text-grafite">{{ p.descricao }}</span>
+          </div>
+          <div class="flex shrink-0 gap-5 text-sm font-semibold">
+            <a :href="p.site" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-mandacaru">Abrir site</a>
+            <a :href="p.codigo" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-mandacaru">Código</a>
+          </div>
+        </li>
+      </ul>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
-type Project = {
-  id: number;
-  name: string;
-  description: string;
-  icon: string;
-  technologies: string[];
-  liveUrl?: string;
-  liveLabel?: string;
-  secondaryUrl?: string;
-  secondaryLabel?: string;
-  isInternal?: boolean;
+type Caso = {
+  nome: string;
+  contexto: string;
+  problema: string;
+  solucao: string;
+  // Um número concreto (tempo, usuários, desempenho) pesa mais que qualquer adjetivo.
+  resultado?: string;
+  stack: string[];
+  link?: { url: string; label: string };
 };
 
-const projects: Project[] = [
+const casos: Caso[] = [
   {
-    id: 1,
-    name: "Conversor de Moedas Online",
-    description:
-      "Aplicação web para converter valores entre moedas em tempo real usando a API pública exchangerate.host. Interface direta com feedback visual, transparência na fonte das taxas, tratamento de erros e responsividade para dispositivos móveis.",
-    icon: "🪙",
-    technologies: [
-      "HTML",
-      "CSS",
-      "JavaScript",
-      "exchangerate.host API",
-      "Netlify",
-    ],
-    liveUrl: "https://conversionmoney.netlify.app/",
-    secondaryUrl: "https://github.com/gil-gomes/conversor-de-moedas",
-    secondaryLabel: "GitHub",
+    nome: "Editor de imagens e vídeos",
+    contexto: "Freelance, abr/2024 a jan/2025",
+    problema:
+      "O cliente precisava editar imagens e vídeos direto no navegador, sem que a interface travasse enquanto o conteúdo era processado.",
+    solucao:
+      "Desenvolvi o front-end em Angular com renderização em Canvas. O processamento pesado roda em Web Workers, fora da thread principal, e os fluxos de edição são coordenados com RxJS.",
+    stack: ["Angular", "TypeScript", "RxJS", "Canvas", "Web Workers"],
   },
   {
-    id: 2,
-    name: "Site de Casamento — Emilly & Gil",
-    description:
-      "Website de casamento com design elegante, interatividade e integração em tempo real. Convidados acessam informações do evento, lista de presentes e contagem regressiva. Desenvolvido com Vue.js e Tailwind CSS, responsivo e com dados sincronizados via Firebase.",
-    icon: "💍",
-    technologies: ["Vue.js", "Tailwind CSS", "Firebase (Firestore)", "Netlify"],
-    liveUrl: "https://emilly-gil-anderson.netlify.app/#/",
-    secondaryUrl: "https://github.com/gil-gomes/site-casamento",
-    secondaryLabel: "GitHub",
+    nome: "Creator Studio",
+    contexto: "Projeto pessoal, em uso",
+    problema:
+      "Produzir conteúdo para o YouTube envolvia várias ferramentas soltas para vídeo, cortes, carrosséis, narração e publicação.",
+    solucao:
+      "Criei uma suíte que roda no meu computador e gera vídeos com motion graphics, cortes, carrosséis, e-books e narração. Ela lê as métricas do canal e publica os vídeos aprovados no YouTube com login do Google (OAuth).",
+    stack: ["Google OAuth", "YouTube Data API", "YouTube Analytics API"],
+    link: { url: "/creator-studio", label: "Sobre o Creator Studio" },
   },
   {
-    id: 3,
-    name: "Creator Studio",
-    description:
-      "Suíte pessoal de criação de conteúdo executada localmente no computador do autor. Gera vídeos com motion graphics, cortes, carrosséis, e-books e narração, lê métricas do canal e publica vídeos aprovados no YouTube via OAuth do Google.",
-    icon: "🎬",
-    technologies: [
-      "Execução Local",
-      "Google OAuth",
-      "YouTube Data API",
-      "YouTube Analytics API",
-    ],
-    liveUrl: "/creator-studio",
-    liveLabel: "Ver Creator Studio →",
-    secondaryUrl: "/creator-studio/privacidade",
-    secondaryLabel: "Política de Privacidade",
-    isInternal: true,
+    nome: "Calculadora de alimentos",
+    contexto: "Freelance, ago/2023 a fev/2024",
+    problema:
+      "Uma ferramenta nutricional que precisava sair do zero: interface, regras de cálculo e dados de APIs externas.",
+    solucao:
+      "Fiz o projeto de ponta a ponta, do desenho da interface à API. Front-end em Vue com Pinia, back-end em Laravel e componentes reaproveitados entre as telas.",
+    stack: ["Vue", "Pinia", "Laravel", "APIs REST"],
+  },
+];
+
+const outros = [
+  {
+    nome: "Conversor de moedas",
+    descricao: "com cotação em tempo real pela API exchangerate.host.",
+    site: "https://conversionmoney.netlify.app/",
+    codigo: "https://github.com/gil-gomes/conversor-de-moedas",
+  },
+  {
+    nome: "Site de casamento",
+    descricao: "com lista de presentes e dados sincronizados no Firebase.",
+    site: "https://emilly-gil-anderson.netlify.app/#/",
+    codigo: "https://github.com/gil-gomes/site-casamento",
   },
 ];
 </script>

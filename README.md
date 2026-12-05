@@ -1,5 +1,27 @@
-# Vue 3 + TypeScript + Vite
+# Portfólio — Gil Anderson
 
-This template should help get you started developing with Vue 3 and TypeScript in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+Site pessoal com meus trabalhos, experiência e contato.
 
-Learn more about the recommended Project Setup and IDE Support in the [Vue Docs TypeScript Guide](https://vuejs.org/guide/typescript/overview.html#project-setup).
+Feito com Vue 3, TypeScript, Vite e Tailwind CSS 4. As páginas do Creator Studio
+(`/creator-studio` e `/creator-studio/privacidade`) são HTML estático no mesmo build.
+
+## Rodar localmente
+
+```bash
+npm install
+npm run dev
+```
+
+## Build
+
+```bash
+npm run build   # gera dist/
+npm run preview
+```
+
+## Onde editar o conteúdo
+
+- Contato (WhatsApp, LinkedIn, GitHub): `src/contact.ts`
+- Trabalhos em destaque: `src/components/Projects.vue`
+- Experiência: `src/components/Experience.vue`
+- Sobre e stack: `src/components/About.vue`

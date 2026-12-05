@@ -1,43 +1,40 @@
 <template>
-  <section class="py-16 md:py-24 flex items-center justify-center">
-    <div class="text-center">
-      <div class="mb-8">
-        <div
-          class="w-24 h-24 mx-auto rounded-full bg-linear-to-br from-cyan-400 to-blue-500 p-1"
-        >
-          <div
-            class="w-full h-full rounded-full bg-slate-900 flex items-center justify-center"
-          >
-            <span class="text-4xl">👨‍💻</span>
-          </div>
-        </div>
-      </div>
-      <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 text-balance">
-        Desenvolvedor Full Stack
-      </h1>
-      <p
-        class="text-xl md:text-2xl text-slate-300 mb-8 max-w-2xl mx-auto text-balance"
-      >
-        Especializado em <span class="text-cyan-400 font-semibold">Vue 3</span>,
-        <span class="text-cyan-400 font-semibold">Angular</span> e
-        <span class="text-cyan-400 font-semibold">Node.js</span>
+  <section class="pb-20 pt-16 md:pb-28 md:pt-24">
+    <h1 class="text-[clamp(3.25rem,11vw,9rem)] font-extrabold leading-[0.88] tracking-[-0.04em]">
+      <span class="block">Gil</span> <span class="block">Anderson</span>
+    </h1>
+
+    <div class="mt-10 grid gap-10 md:grid-cols-[minmax(0,36rem)_1fr] md:items-end">
+      <p class="text-xl leading-relaxed text-grafite md:text-2xl">
+        Desenvolvedor full stack. Construo aplicações web do layout à API, com
+        Vue e Angular no front e Laravel e Nest.js no back. Desde 2020, a maior
+        parte do tempo atendendo clientes como autônomo.
       </p>
-      <div class="flex flex-col sm:flex-row gap-4 justify-center">
-        <a
-          href="#projects"
-          class="px-8 py-3 bg-linear-to-r from-cyan-400 to-blue-500 text-slate-900 font-semibold rounded-lg hover:shadow-lg hover:shadow-cyan-400/50 transition-all"
-        >
-          Ver Projetos
-        </a>
-        <a
-          href="#contact"
-          class="px-8 py-3 border-2 border-cyan-400 text-cyan-400 font-semibold rounded-lg hover:bg-cyan-400/10 transition-all"
-        >
-          Entrar em Contato
-        </a>
+
+      <div class="flex flex-col gap-4 md:items-end">
+        <p class="flex items-center gap-2 text-grafite">
+          <span class="h-2 w-2 rounded-full bg-mandacaru" aria-hidden="true"></span>
+          Aberto a vagas e projetos. Petrolina, PE, trabalho remoto.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a
+            :href="whatsappUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-full bg-mandacaru px-6 py-3 font-semibold text-cal transition-colors hover:bg-mandacaru-escuro"
+            >Chamar no WhatsApp</a
+          >
+          <a
+            href="#projects"
+            class="rounded-full border border-tinta px-6 py-3 font-semibold transition-colors hover:bg-tinta hover:text-cal"
+            >Ver trabalhos</a
+          >
+        </div>
       </div>
     </div>
   </section>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { whatsappUrl } from "../contact";
+</script>
