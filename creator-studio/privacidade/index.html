@@ -91,7 +91,7 @@
             Política de Privacidade — Creator Studio
           </h1>
           <p class="text-grafite text-sm md:text-base">
-            Última atualização: 5 de dezembro de 2026
+            Última atualização: 7 de dezembro de 2026
           </p>
         </header>
 
@@ -147,44 +147,100 @@
 
           <section class="pt-6 border-t border-linha/70">
             <h2 class="text-xl md:text-2xl font-bold text-tinta mb-3">
-              3. Como os dados são usados
+              3. Dados acessados pela API da Meta (Instagram e Facebook)
             </h2>
+            <p class="text-grafite leading-relaxed mb-4">
+              O Creator Studio acessa somente as contas do Instagram e as
+              páginas do Facebook do próprio usuário, por meio de um usuário do
+              sistema no Gerenciador de Negócios da Meta, para publicar o
+              conteúdo que ele aprovar explicitamente (Reels, carrosséis e
+              imagens), ler comentários e consultar métricas dessas contas.
+            </p>
+            <p class="text-grafite leading-relaxed mb-3">
+              Permissões utilizadas:
+            </p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <code
+                class="px-3 py-1 bg-mandacaru/10 text-mandacaru rounded-full text-sm border border-mandacaru/20"
+                >instagram_basic</code
+              >
+              <code
+                class="px-3 py-1 bg-mandacaru/10 text-mandacaru rounded-full text-sm border border-mandacaru/20"
+                >instagram_content_publish</code
+              >
+              <code
+                class="px-3 py-1 bg-mandacaru/10 text-mandacaru rounded-full text-sm border border-mandacaru/20"
+                >instagram_manage_comments</code
+              >
+              <code
+                class="px-3 py-1 bg-mandacaru/10 text-mandacaru rounded-full text-sm border border-mandacaru/20"
+                >instagram_manage_insights</code
+              >
+              <code
+                class="px-3 py-1 bg-mandacaru/10 text-mandacaru rounded-full text-sm border border-mandacaru/20"
+                >pages_show_list</code
+              >
+              <code
+                class="px-3 py-1 bg-mandacaru/10 text-mandacaru rounded-full text-sm border border-mandacaru/20"
+                >pages_read_engagement</code
+              >
+              <code
+                class="px-3 py-1 bg-mandacaru/10 text-mandacaru rounded-full text-sm border border-mandacaru/20"
+                >business_management</code
+              >
+            </div>
             <p class="text-grafite leading-relaxed">
-              Os dados são usados exclusivamente para mostrar métricas do canal
-              ao próprio usuário e publicar os vídeos e thumbnails que ele
-              aprovar explicitamente. Não há publicidade, venda de dados,
-              perfilamento nem treinamento de modelos de inteligência artificial
-              com esses dados.
+              O aplicativo não acessa dados de outros usuários além do conteúdo
+              público dos comentários feitos nas contas do próprio usuário,
+              usado apenas para exibi-los e respondê-los.
             </p>
           </section>
 
           <section class="pt-6 border-t border-linha/70">
             <h2 class="text-xl md:text-2xl font-bold text-tinta mb-3">
-              4. Armazenamento
+              4. Como os dados são usados
+            </h2>
+            <p class="text-grafite leading-relaxed">
+              Os dados são usados exclusivamente para mostrar métricas do canal
+              do YouTube e das contas do Instagram ao próprio usuário e publicar
+              os conteúdos que ele aprovar explicitamente. Não há publicidade,
+              venda de dados, perfilamento nem treinamento de modelos de
+              inteligência artificial com esses dados.
+            </p>
+          </section>
+
+          <section class="pt-6 border-t border-linha/70">
+            <h2 class="text-xl md:text-2xl font-bold text-tinta mb-3">
+              5. Armazenamento
             </h2>
             <p class="text-grafite leading-relaxed">
               O aplicativo roda somente no computador do usuário. Os tokens
               OAuth e as métricas ficam salvos localmente nesse computador e
               nunca são enviados para servidores do desenvolvedor, porque não
-              existe servidor.
+              existe servidor do desenvolvedor. Para publicar no Instagram, a
+              mídia é enviada temporariamente a um armazenamento em nuvem
+              privado do próprio usuário (Cloudflare R2), de onde a Meta a busca
+              por um link assinado e temporário; o arquivo é apagado logo após a
+              publicação.
             </p>
           </section>
 
           <section class="pt-6 border-t border-linha/70">
             <h2 class="text-xl md:text-2xl font-bold text-tinta mb-3">
-              5. Compartilhamento
+              6. Compartilhamento
             </h2>
             <p class="text-grafite leading-relaxed">
               Os dados não são compartilhados com terceiros. Eles trafegam
-              exclusivamente entre o computador do usuário e as APIs do Google.
+              exclusivamente entre o computador do usuário, as APIs do Google e
+              da Meta e o armazenamento temporário descrito acima.
             </p>
           </section>
 
           <section class="pt-6 border-t border-linha/70">
             <h2 class="text-xl md:text-2xl font-bold text-tinta mb-3">
-              6. Retenção e exclusão
+              7. Retenção e exclusão
             </h2>
-            <p class="text-grafite leading-relaxed">
+            <p class="text-grafite leading-relaxed mb-4">
               Os dados permanecem armazenados localmente até o usuário
               desconectar a conta no app — ação que revoga o token e apaga o
               arquivo local — ou apagar diretamente os arquivos no computador.
@@ -198,11 +254,18 @@
                 >https://myaccount.google.com/permissions</a
               >.
             </p>
+            <p class="text-grafite leading-relaxed">
+              Para revogar o acesso da Meta, remova o aplicativo em
+              Configurações do Facebook → Integrações de negócios (ou Apps e
+              sites) ou exclua o usuário do sistema no Gerenciador de Negócios.
+              Pedidos de exclusão também podem ser feitos pelo e-mail de contato
+              e são atendidos em até 30 dias.
+            </p>
           </section>
 
           <section class="pt-6 border-t border-linha/70">
             <h2 class="text-xl md:text-2xl font-bold text-tinta mb-3">
-              7. Serviços do YouTube
+              8. Serviços do YouTube
             </h2>
             <p class="text-grafite leading-relaxed">
               Ao usar o Creator Studio, o usuário concorda com os
@@ -241,7 +304,7 @@
             class="pt-6 border-t border-linha/70 bg-mandacaru/10 -mx-6 md:-mx-10 px-6 md:px-10 py-6 border-y border-mandacaru/20"
           >
             <h2 class="text-xl md:text-2xl font-bold text-tinta mb-3">
-              8. Conformidade
+              9. Conformidade
             </h2>
             <p class="text-grafite leading-relaxed">
               O uso e a transferência de informações recebidas das APIs do
@@ -258,7 +321,7 @@
 
           <section>
             <h2 class="text-xl md:text-2xl font-bold text-tinta mb-3">
-              9. Alterações e contato
+              10. Alterações e contato
             </h2>
             <p class="text-grafite leading-relaxed">
               Eventuais alterações nesta Política de Privacidade serão
